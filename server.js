@@ -10,27 +10,20 @@ const { router: authRouter, authenticate } = require('./auth');
 const app = express();
 const server = http.createServer(app);
 
-const clientUrls = (process.env.CLIENT_URL || 'http://localhost:3000').split(',').map(url => url.trim());
-const deployedFrontend = 'https://muhura-chat-frontend.onrender.com';
-if (!clientUrls.includes(deployedFrontend)) clientUrls.push(deployedFrontend);
-
 const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || clientUrls.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('CORS not allowed'));
-    }
-  },
-  methods: ['GET', 'POST', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  origin: ['https://muhura-chart-frontend1.onrender.com', 'http://localhost:5173', 'http://localhost:3000'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['content-type', 'authorization'],
   credentials: true,
-  preflightContinue: false,
-  optionsSuccessStatus: 204,
 };
 
+
 const io = new Server(server, {
-  cors: { origin: clientUrls, methods: ['GET', 'POST', 'OPTIONS'] }
+  cors: {
+    origin: ['https://muhura-chart-frontend1.onrender.com', 'http://localhost:5173', 'http://localhost:3000'],
+    methods: ['GET', 'POST'],
+    credentials: true
+  },
 });
 
 app.use(cors(corsOptions));
